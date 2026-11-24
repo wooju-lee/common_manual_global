@@ -1,15 +1,16 @@
 ---
-source_hash: "2157d61a64"
-sidebar_label: AC Card Print & Reprint
-sidebar_position: 5
+slug: /pos/pos-sales-inquiry
+source_hash: "ff5594dbc3"
+sidebar_label: Sales Inquiry
+sidebar_position: 2
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 AC Card Print & Reprint
+# 📍 Sales Inquiry
 
-> Use this feature to print or reprint AC cards.
+> Use this feature to look up sales history generated in the POS.
 >
 > Path : `POS`
 

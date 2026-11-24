@@ -1,4 +1,5 @@
 ---
+slug: /pos/pos-pickup
 sidebar_label: Store Pickup (스토어 픽업)
 sidebar_position: 8
 author: Wooju(Landa)

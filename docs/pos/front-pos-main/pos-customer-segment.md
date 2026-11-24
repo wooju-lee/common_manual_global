@@ -1,4 +1,5 @@
 ---
+slug: /pos/pos-customer-segment
 sidebar_label: Customer Information (고객 객층 정보 설정)
 sidebar_position: 4
 author: Wooju(Landa)

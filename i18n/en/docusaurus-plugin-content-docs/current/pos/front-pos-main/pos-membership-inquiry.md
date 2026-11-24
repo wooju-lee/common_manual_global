@@ -1,5 +1,6 @@
 ---
-source_hash: "3a580bc758"
+slug: /pos/pos-membership-inquiry
+source_hash: "9ad48105d7"
 sidebar_label: Membership Search
 sidebar_position: 3
 author: Wooju(Landa)

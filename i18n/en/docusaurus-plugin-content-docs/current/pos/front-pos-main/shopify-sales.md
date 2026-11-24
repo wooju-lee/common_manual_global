@@ -1,5 +1,6 @@
 ---
-source_hash: "62c47d9a59"
+slug: /pos/shopify-sales
+source_hash: "65372131df"
 sidebar_label: Shopify Sales Creation
 sidebar_position: 1
 author: Wooju(Landa)

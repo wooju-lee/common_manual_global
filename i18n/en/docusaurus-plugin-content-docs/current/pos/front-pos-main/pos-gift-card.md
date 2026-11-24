@@ -1,15 +1,16 @@
 ---
-source_hash: "b1e42ee075"
-sidebar_label: Sales Inquiry
-sidebar_position: 2
+slug: /pos/pos-gift-card
+source_hash: "66c0f41636"
+sidebar_label: Gift Pay
+sidebar_position: 6
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 Sales Inquiry
+# 📍 Gift Pay
 
-> Use this feature to look up sales history generated in the POS.
+> Use this feature to pay with a gift card.
 >
 > Path : `POS`
 

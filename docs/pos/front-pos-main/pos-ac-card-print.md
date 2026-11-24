@@ -1,4 +1,5 @@
 ---
+slug: /pos/pos-ac-card-print
 sidebar_label: AC Card Print & Reprint (AC 카드 출력 및 재출력)
 sidebar_position: 5
 author: Wooju(Landa)

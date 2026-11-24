@@ -1,5 +1,6 @@
 ---
-source_hash: "22b3ad616d"
+slug: /pos/pos-pickup
+source_hash: "fbda126cee"
 sidebar_label: Store Pickup
 sidebar_position: 8
 author: Wooju(Landa)

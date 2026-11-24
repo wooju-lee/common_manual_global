@@ -1,14 +1,15 @@
 ---
-sidebar_label: Membership Search (멤버십 조회)
-sidebar_position: 3
+slug: /pos/pos-gift-card
+sidebar_label: Gift Pay (기프트 카드 사용)
+sidebar_position: 6
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 Membership Search (멤버십 조회)
+# 📍 Gift Pay (기프트 카드 사용)
 
-> POS 멤버십 정보를 조회하는 기능입니다.
+> 기프트 카드를 사용하여 결제하는 기능입니다.
 >
 > 경로 : `POS`
 

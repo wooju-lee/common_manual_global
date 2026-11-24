@@ -1,14 +1,15 @@
 ---
-sidebar_label: Sales Inquiry (매출 조회)
-sidebar_position: 2
+slug: /pos/pos-membership-inquiry
+sidebar_label: Membership Search (멤버십 조회)
+sidebar_position: 3
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 Sales Inquiry (매출 조회)
+# 📍 Membership Search (멤버십 조회)
 
-> POS에서 발생한 매출 내역을 조회하는 기능입니다.
+> POS 멤버십 정보를 조회하는 기능입니다.
 >
 > 경로 : `POS`
 

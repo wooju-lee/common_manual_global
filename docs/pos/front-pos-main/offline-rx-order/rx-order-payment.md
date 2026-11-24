@@ -1,4 +1,5 @@
 ---
+slug: /pos/offline-rx-order/rx-order-payment
 sidebar_label: RX Order Creation (RX 주문 생성 및 조회)
 sidebar_position: 1
 author: Wooju(Landa)

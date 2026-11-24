@@ -1,14 +1,15 @@
 ---
-sidebar_label: Gift Pay (기프트 카드 사용)
-sidebar_position: 6
+slug: /pos/pos-sales-inquiry
+sidebar_label: Sales Inquiry (매출 조회)
+sidebar_position: 2
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 Gift Pay (기프트 카드 사용)
+# 📍 Sales Inquiry (매출 조회)
 
-> 기프트 카드를 사용하여 결제하는 기능입니다.
+> POS에서 발생한 매출 내역을 조회하는 기능입니다.
 >
 > 경로 : `POS`
 

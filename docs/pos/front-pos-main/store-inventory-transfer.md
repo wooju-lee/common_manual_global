@@ -1,4 +1,5 @@
 ---
+slug: /pos/store-inventory-transfer
 sidebar_label: Inventory Transfer SALES → DP (매장 재고 이동)
 sidebar_position: 7
 author: Wooju(Landa)

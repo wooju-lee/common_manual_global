@@ -1,4 +1,5 @@
 ---
+slug: /pos/outbound-label-print
 sidebar_label: Outbound Label Print
 sidebar_position: 8
 author: Wooju(Landa)

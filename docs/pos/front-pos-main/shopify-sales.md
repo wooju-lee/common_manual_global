@@ -1,4 +1,5 @@
 ---
+slug: /pos/shopify-sales
 sidebar_label: Shopify Sales Creation (Shopify 매출 생성)
 sidebar_position: 1
 author: Wooju(Landa)

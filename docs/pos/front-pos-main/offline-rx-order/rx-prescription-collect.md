@@ -1,4 +1,5 @@
 ---
+slug: /pos/offline-rx-order/rx-prescription-collect
 sidebar_label: RX Prescription Collection (RX 처방전 수집)
 sidebar_position: 2
 author: Wooju(Landa)

@@ -1,4 +1,5 @@
 ---
+slug: /pos/daily-sales-summary
 sidebar_label: Daily Sales Summary (일일 매출 요약)
 sidebar_position: 2
 author: Wooju(Landa)

@@ -1,15 +1,16 @@
 ---
-source_hash: "031922b753"
-sidebar_label: Gift Pay
-sidebar_position: 6
+slug: /pos/pos-customer-segment
+source_hash: "498b67ccab"
+sidebar_label: Customer Information
+sidebar_position: 4
 author: Wooju(Landa)
 created: "2026-09-15"
 countries: [us]
 ---
 
-# 📍 Gift Pay
+# 📍 Customer Information
 
-> Use this feature to pay with a gift card.
+> Use this feature to set customer profile information in the POS.
 >
 > Path : `POS`
 

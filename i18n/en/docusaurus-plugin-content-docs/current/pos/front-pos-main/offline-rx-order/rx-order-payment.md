@@ -1,5 +1,6 @@
 ---
-source_hash: "7628a3c052"
+slug: /pos/offline-rx-order/rx-order-payment
+source_hash: "8a39a1aa7e"
 sidebar_label: RX Order Creation
 sidebar_position: 1
 author: Wooju(Landa)

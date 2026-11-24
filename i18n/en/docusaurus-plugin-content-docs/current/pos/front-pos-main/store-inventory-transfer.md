@@ -1,5 +1,6 @@
 ---
-source_hash: "67639e321f"
+slug: /pos/store-inventory-transfer
+source_hash: "e1e4e5e9e6"
 sidebar_label: Inventory Transfer SALES → DP
 sidebar_position: 7
 author: Wooju(Landa)

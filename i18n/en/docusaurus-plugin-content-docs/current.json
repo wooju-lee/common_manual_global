@@ -42,5 +42,17 @@
   "sidebar.lmsSidebar.category.Rx Work Management (RX 주문 관리)": {
     "message": "Rx Work Management",
     "description": "The label for category 'Rx Work Management (RX 주문 관리)' in sidebar 'lmsSidebar'"
+  },
+  "sidebar.posSidebar.category.Daily Sales Summary": {
+    "message": "Daily Sales Summary",
+    "description": "The label for category 'Daily Sales Summary' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Store Pickup List": {
+    "message": "Store Pickup List",
+    "description": "The label for category 'Store Pickup List' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Outbound Label Print": {
+    "message": "Outbound Label Print",
+    "description": "The label for category 'Outbound Label Print' in sidebar 'posSidebar'"
   }
 }

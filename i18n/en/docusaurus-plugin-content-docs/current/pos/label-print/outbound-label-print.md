@@ -1,5 +1,6 @@
 ---
-source_hash: "d03154f633"
+slug: /pos/outbound-label-print
+source_hash: "4f7121abf8"
 sidebar_label: Outbound Label Print
 sidebar_position: 8
 author: Wooju(Landa)

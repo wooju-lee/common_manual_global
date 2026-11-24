@@ -1,5 +1,6 @@
 ---
-source_hash: "a50c367c95"
+slug: /pos/offline-rx-order/rx-prescription-collect
+source_hash: "b9e46ec4c6"
 sidebar_label: RX Prescription Collection
 sidebar_position: 2
 author: Wooju(Landa)

@@ -1,5 +1,6 @@
 ---
-source_hash: "54def6b6d0"
+slug: /pos/daily-sales-summary
+source_hash: "6146caa66b"
 sidebar_label: Daily Sales Summary
 sidebar_position: 2
 author: Wooju(Landa)
