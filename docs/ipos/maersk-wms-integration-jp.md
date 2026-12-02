@@ -3,7 +3,7 @@ sidebar_label: Maersk WMS Integration (Maersk(WMS) 연동 프로세스)
 sidebar_position: 1
 author: Wooju(Landa)
 created: "2026-10-22"
-updated: "2026-10-22"
+updated: "2026-12-01"
 countries: [jp]
 ---
 
@@ -69,7 +69,8 @@ import ProcessFlow from '@site/src/components/ProcessFlow';
 | **재고 이동 등록** | 물류 창고 → 스토어 이동 등록 (화면 / 엑셀) | |
 | **출고오더 엑셀 업로드** | <span className="path-badge">Order Management</span> (주문관리) → **Import** | • Doc Type `N` = B2B<br/>• Doc Type `E` = B2C |
 
-- 엑셀 업로드로 등록할 때 <mark>**Maersk 전송이 실패하면 IPOS 등록 건도 저장되지 않습니다.**</mark> 오류 확인 후 다시 업로드합니다.
+- 엑셀 업로드 중 오류가 나면 IPOS에는 아무것도 저장되지 않지만, <mark>**오류 행보다 앞의 오더는 이미 Maersk로 전송됐을 수 있습니다.**</mark> 재업로드 전에 IT에 확인합니다.
+  - 등록 기준과 오류 대응은 👉 **[Order · Transfer Guide 바로가기](./order-transfer-guide-jp)**
 
 ## 4. 반품입고지시 (스토어 → 물류 창고)
 
@@ -125,3 +126,4 @@ import ProcessFlow from '@site/src/components/ProcessFlow';
 | 수정일자 | 내용 | 수정자 |
 |---|---|---|
 | 2026-10-22 | JP 최초 작성 (텍스트) | Wooju(Landa) |
+| 2026-12-01 | 출고오더 업로드 오류 시 Maersk 기전송 가능성 정정 | Wooju(Landa) |

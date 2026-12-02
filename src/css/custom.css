@@ -247,6 +247,14 @@ svg[class*='iconLanguage'] {
   margin-top: 3rem;
 }
 
+/* Long sections made of back-to-back tables: wrap in <div className="spaced-sections"> to mark each sub-section */
+.markdown .spaced-sections h3 {
+  margin-top: 3.2rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  line-height: 1.3;
+}
+
 /* Table styling */
 .markdown table {
   font-size: 0.82rem;
