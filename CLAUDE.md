@@ -36,3 +36,11 @@
 - 새 문서를 추가하면 해당 국가의 영문 번역 대상인지 확인 (현재 대상: AU)
 - 배포 전 `npm run i18n:check -- --country au`로 누락(`No EN translation`) · 미반영(`KO changed after translation`) 확인
 - 번역 규칙: 영문 문서는 `sidebar_label` · H1을 영어만, `label-sub` 한글 보조 표기 삭제, 이미지는 `@site/docs/<경로>/img/...`로 참조, 용어는 BO 영문 UI 라벨 그대로
+
+## 일본어 번역 (ja)
+
+- 대상: **JP 문서(`docs/ipos/*-jp.md`)만** — `i18n/ja/docusaurus-plugin-content-docs/current/<같은 경로>.md`. 나머지 문서는 일본어 모드에서 한국어 원문 표시
+- 언어 메뉴의 `日本語`는 국가가 JP일 때만 보임 (`custom.css`의 `.dropdown__link[lang='ja']`)
+- JP 한국어 문서를 수정하면 일본어도 함께 수정하고 `npm run i18n:stamp -- --locale ja <docs 경로>`, 확인은 `npm run i18n:check -- --locale ja`
+- 번역 규칙: sidebar_label · H1은 일본어만, IPOS 화면 메뉴 · 버튼 · 메시지는 영어 라벨 그대로, 한글 보조 표기 삭제
+- 로컬 확인: `npx docusaurus start --port 3335 --locale ja` → `/ja/docs/...`

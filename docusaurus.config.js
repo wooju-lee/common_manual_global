@@ -31,10 +31,12 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'ko',
-    locales: ['ko', 'en'],
+    locales: ['ko', 'en', 'ja'],
     localeConfigs: {
       ko: { label: 'Korean', htmlLang: 'ko' },
       en: { label: 'English', htmlLang: 'en' },
+      // JP only: IPOS docs are translated, other docs fall back to Korean
+      ja: { label: '日本語', htmlLang: 'ja' },
     },
   },
 

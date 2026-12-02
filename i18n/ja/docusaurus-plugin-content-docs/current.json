@@ -1,0 +1,54 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.posSidebar.category.Front POS Main": {
+    "message": "Front POS Main",
+    "description": "The label for category 'Front POS Main' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Offline RX Order (오프라인 RX 주문)": {
+    "message": "Offline RX Order (오프라인 RX 주문)",
+    "description": "The label for category 'Offline RX Order (오프라인 RX 주문)' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Daily Sales Summary": {
+    "message": "Daily Sales Summary",
+    "description": "The label for category 'Daily Sales Summary' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.RX Operation": {
+    "message": "RX Operation",
+    "description": "The label for category 'RX Operation' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Store Pickup List": {
+    "message": "Store Pickup List",
+    "description": "The label for category 'Store Pickup List' in sidebar 'posSidebar'"
+  },
+  "sidebar.posSidebar.category.Outbound Label Print": {
+    "message": "Outbound Label Print",
+    "description": "The label for category 'Outbound Label Print' in sidebar 'posSidebar'"
+  },
+  "sidebar.inventorySidebar.category.Inbound (입고)": {
+    "message": "Inbound (입고)",
+    "description": "The label for category 'Inbound (입고)' in sidebar 'inventorySidebar'"
+  },
+  "sidebar.inventorySidebar.category.Outbound (출고)": {
+    "message": "Outbound (출고)",
+    "description": "The label for category 'Outbound (출고)' in sidebar 'inventorySidebar'"
+  },
+  "sidebar.inventorySidebar.category.Inventory Snapshot (재고 스냅샷)": {
+    "message": "Inventory Snapshot (재고 스냅샷)",
+    "description": "The label for category 'Inventory Snapshot (재고 스냅샷)' in sidebar 'inventorySidebar'"
+  },
+  "sidebar.lmsSidebar.category.Offline RX Order (오프라인 RX 주문)": {
+    "message": "Offline RX Order (오프라인 RX 주문)",
+    "description": "The label for category 'Offline RX Order (오프라인 RX 주문)' in sidebar 'lmsSidebar'"
+  },
+  "sidebar.lmsSidebar.category.Rx Prescription Review (RX 처방 검토)": {
+    "message": "Rx Prescription Review (RX 처방 검토)",
+    "description": "The label for category 'Rx Prescription Review (RX 처방 검토)' in sidebar 'lmsSidebar'"
+  },
+  "sidebar.lmsSidebar.category.Rx Work Management (RX 주문 관리)": {
+    "message": "Rx Work Management (RX 주문 관리)",
+    "description": "The label for category 'Rx Work Management (RX 주문 관리)' in sidebar 'lmsSidebar'"
+  }
+}

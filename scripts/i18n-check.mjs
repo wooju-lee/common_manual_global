@@ -4,6 +4,7 @@
 //   npm run i18n:check -- --country au # only docs for a country
 //   npm run i18n:stamp -- <docs path>  # mark EN as up to date with the current KO source
 //   npm run docs:updated               # sync `updated` from the revision history table (all docs)
+//   add `--locale ja` to check / stamp the Japanese translation (JP docs only)
 //
 // Each EN doc stores `source_hash` (hash of the KO source it was translated from)
 // in its frontmatter. If the KO doc changes, the hash no longer matches → "outdated".
@@ -15,7 +16,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const DOCS = 'docs';
-const EN = 'i18n/en/docusaurus-plugin-content-docs/current';
+const argv = process.argv.slice(2);
+const LOCALE = argv.includes('--locale') ? argv[argv.indexOf('--locale') + 1] : 'en';
+const localeDir = (locale) => `i18n/${locale}/docusaurus-plugin-content-docs/current`;
+const EN = localeDir(LOCALE);
+// Japanese is only for JP docs
+const LOCALE_COUNTRY = {ja: 'jp'};
 
 const hash = (file) =>
   crypto.createHash('sha1').update(fs.readFileSync(file, 'utf8').replace(/^updated:.*\n/m, '')).digest('hex').slice(0, 10);
@@ -51,7 +57,8 @@ function syncUpdated(file) {
 }
 
 function syncAllUpdated() {
-  const changed = [...walk(DOCS), ...walk(EN)].filter(syncUpdated);
+  const locales = fs.readdirSync('i18n').filter((l) => fs.existsSync(localeDir(l)));
+  const changed = [...walk(DOCS), ...locales.flatMap((l) => walk(localeDir(l)))].filter(syncUpdated);
   changed.forEach((f) => console.log(`updated: ${f}`));
   console.log(`synced ${changed.length} file(s)`);
 }
@@ -93,7 +100,8 @@ function check(country) {
       else rows.ok.push(rel);
     }
   }
-  const label = {outdated: 'KO changed after translation', missing: 'No EN translation', unstamped: 'EN without source_hash'};
+  const L = LOCALE.toUpperCase();
+  const label = {outdated: 'KO changed after translation', missing: `No ${L} translation`, unstamped: `${L} without source_hash`};
   for (const key of ['outdated', 'missing', 'unstamped']) {
     if (!rows[key].length) continue;
     console.log(`\n${label[key]} (${rows[key].length})`);
@@ -102,7 +110,7 @@ function check(country) {
   console.log(`\nUp to date: ${rows.ok.length}${country ? ` (country: ${country})` : ''}`);
 }
 
-const args = process.argv.slice(2);
+const args = argv.filter((a, i) => a !== '--locale' && argv[i - 1] !== '--locale');
 if (args[0] === '--stamp') stamp(args.slice(1));
 else if (args[0] === '--sync-updated') syncAllUpdated();
-else check(args[args.indexOf('--country') + 1] && args.includes('--country') ? args[args.indexOf('--country') + 1] : null);
+else check(args.includes('--country') ? args[args.indexOf('--country') + 1] : LOCALE_COUNTRY[LOCALE] ?? null);

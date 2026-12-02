@@ -1,0 +1,50 @@
+{
+  "title": {
+    "message": "IIC BO : User Manual",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "IIC BO Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Common": {
+    "message": "Common",
+    "description": "Navbar item with label Common"
+  },
+  "item.label.IPOS": {
+    "message": "IPOS",
+    "description": "Navbar item with label IPOS"
+  },
+  "item.label.POS": {
+    "message": "POS",
+    "description": "Navbar item with label POS"
+  },
+  "item.label.Inventory": {
+    "message": "Inventory",
+    "description": "Navbar item with label Inventory"
+  },
+  "item.label.LMS": {
+    "message": "LMS",
+    "description": "Navbar item with label LMS"
+  },
+  "item.label.Sales": {
+    "message": "Sales",
+    "description": "Navbar item with label Sales"
+  },
+  "item.label.Order": {
+    "message": "Order",
+    "description": "Navbar item with label Order"
+  },
+  "item.label.Report": {
+    "message": "Report",
+    "description": "Navbar item with label Report"
+  },
+  "item.label.Store Management": {
+    "message": "Store Management",
+    "description": "Navbar item with label Store Management"
+  },
+  "item.label.System Setting": {
+    "message": "System Setting",
+    "description": "Navbar item with label System Setting"
+  }
+}

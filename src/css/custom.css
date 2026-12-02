@@ -774,6 +774,11 @@ html:not([data-country='jp']) .navbar-only-jp {
   display: none !important;
 }
 
+/* Japanese is translated for JP (IPOS) docs only: hide it in the language menu for other countries */
+html:not([data-country='jp']) .dropdown__link[lang='ja'] {
+  display: none !important;
+}
+
 /* Report and Store Management are live for AU / US / CA / KR — no TBD badge */
 html:is([data-country='au'], [data-country='us'], [data-country='ca'], [data-country='kr']) :is(.navbar-report, .navbar-store-mgmt)::after {
   display: none;

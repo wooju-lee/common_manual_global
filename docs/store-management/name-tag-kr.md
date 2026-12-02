@@ -3,6 +3,7 @@ sidebar_label: Offline Name Tag (ATS) (오프라인 네임택 · ATS)
 sidebar_position: 2
 author: Wooju(Landa)
 created: "2026-11-09"
+updated: "2026-11-19"
 countries: [kr]
 ---
 
