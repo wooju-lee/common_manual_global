@@ -1,10 +1,10 @@
 ---
-source_hash: "b39612d15c"
+source_hash: "21aff4ab67"
 sidebar_label: オーダー・在庫移動の登録ガイド
 sidebar_position: 2
 author: Wooju(Landa)
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-08"
 countries: [jp]
 ---
 
@@ -28,7 +28,7 @@ import ProcessFlow from '@site/src/components/ProcessFlow';
 
 | 送り元 → 送り先 | メニュー | 処理方法 |
 |---|---|---|
-| **物流倉庫 → 店舗・取引先・顧客** | **Order Management** › Import | Excelで出庫指示<br/>• 出庫ロケーション : 基本は `1110`（下記のロケーション基準）<br/>👉 下記 **1. オーダーのアップロード** |
+| **物流倉庫 → 店舗・取引先・顧客** | **Order Management** › Import | Excelで出庫指示<br/>👉 下記 **1. オーダーのアップロード** |
 | **店舗 → 別の店舗** | ① **Transfer Request**<br/>② **Transfer Registration**<br/>③ **Transfer In** | ① 受け取る店舗が依頼<br/>② 送る店舗が出庫登録<br/>③ 受け取る店舗が入庫確定<br/>👉 下記 **2. Transfer** |
 | **店舗 → 物流倉庫（返品）** | **Return Management** › Import（推奨）<br/>または **Transfer Registration** | 受け取るロケーションは <mark>**`1130` QUALITY**</mark><br/>• Import : 自動で指定<br/>• Transfer Registration : 手動で選択 |
 | **同じ店舗内のロケーション** | **Transfer Registration** | 登録すると入庫まで自動で処理 |
@@ -36,16 +36,14 @@ import ProcessFlow from '@site/src/components/ProcessFlow';
 
 - 返品は登録後すぐにMaerskへ返品入庫指示が送信され、入庫確定は物流倉庫（Maersk）が行います。
 
-**物流倉庫のロケーション基準**
+**物流倉庫のロケーション（GM・TB共通）**
 
-| ロケーション | 意味 | 使われる場面 |
+| ロケーション | 意味 | 使う場面 |
 |---|---|---|
-| `1110` AVAILABLE | 可用倉庫 | • オーダー出庫の基本ロケーション（Shipping Sloc Codeが空欄の場合）<br/>• 取引先・顧客（B2C）のオーダーは<mark>**常に `1110` から出庫**</mark> |
-| `1120` DAMAGE | 不良倉庫 | オーダー・返品の基本ロケーションとしては使わない |
-| `1130` QUALITY | 待機倉庫（返品検品待ち） | 店舗 → 物流倉庫の返品を<mark>**受け取るロケーション**</mark> |
-| `1140` PS | PS倉庫 | 店舗（B2B）のオーダーをPS在庫から出すときにShipping Sloc Codeで指定<br/>• <mark>**開発反映中・本番反映後に使用**</mark> |
-
-- 番号の例 : オーダー `STM261202GM05` ・ Transfer `STM2612020013`
+| `1110` AVAILABLE | 可用倉庫 | オーダー出庫の基本ロケーション |
+| `1120` DAMAGE | 不良倉庫 | オーダー・返品には使わない |
+| `1130` QUALITY | 返品検品待ち | 店舗 → 物流倉庫の返品を受け取るロケーション |
+| `1140` PS | PS倉庫 | PS在庫を店舗へ出庫するときだけ、オーダーExcelのQ列に入力 |
 
 <div className="spaced-sections">
 
@@ -53,105 +51,57 @@ import ProcessFlow from '@site/src/components/ProcessFlow';
 
 <ProcessFlow
   steps={[
-    {no: '1', title: 'テンプレート取得', desc: ['Order Management → Import', '→ Download Formatで最新のテンプレート'], statuses: [
+    {no: '1', title: 'テンプレート取得', desc: ['Order Management → Import', '→ Download Format'], statuses: [
       {k: '処理主体', v: '運営者'},
     ]},
-    {no: '2', title: '3行目から入力', desc: ['1行目のヘッダー・2行目の説明はそのまま', '• 1つのオーダーにまとめる行は連続して並べる'], statuses: [
+    {no: '2', title: 'Excel作成', desc: ['3行目から入力', '• 同じオーダーで送る行は連続して並べる'], statuses: [
       {k: '処理主体', v: '運営者'},
     ]},
-    {no: '3', title: 'Upload', desc: ['オーダーごとにMaerskへ出庫指示をすぐ送信', '• 結果の件数を確認'], statuses: [
+    {no: '3', title: 'Upload', desc: ['オーダーごとにMaerskへ出庫指示をすぐ送信', '• 結果のメッセージを確認'], statuses: [
       {k: '処理主体', v: '運営者 → 自動'},
     ]},
-    {no: '4', title: '出庫の確認', desc: '物流倉庫が出庫すると、一覧のWMS Shipping Dateが入る', statuses: [
+    {no: '4', title: '出庫', desc: '物流倉庫が出庫すると、一覧のWMS Shipping Dateが入る', statuses: [
       {k: '処理主体', v: 'Maersk'},
     ]},
   ]}
 />
 
-### Excelの作成基準
+### Excelの作成
 
-- コード・数量・DocTypeは半角英数字で入力し、日本語は住所と名前にのみ使います。
-- <mark>**途中に空白行を入れません。**</mark> 空白行の下にデータが残っていると、アップロード全体が拒否されます。
+1行目のヘッダー・2行目の説明はそのままにして、<mark>**3行目から**</mark>入力します。テンプレートはGM・TB共通です。<br/>店舗へ送る場合はB2B（`N`）、取引先・顧客へ送る場合はB2C（`E`）です。
 
-| 列 | 説明 | 必須 | 備考 |
-|---|---|---|---|
-| **Shipping request Date** | 出庫依頼日 | **必須** | • `yyyymmdd` の8桁、文字列の書式（例 : `20261202`）<br/>• 日付書式のセルは別の値で保存され、一覧の日付検索でヒットしない |
-| **Client Name** | 受取人・取引先の名前 | B2Cは**必須** | |
-| **Order Reason** | 出庫理由コード | **必須** | 数字のコード。DocTypeと対応している必要あり（N → B2B理由、E → B2C理由） |
-| **Delivery Type** | 配送方法 | **必須** | L1 バイク便 ・ L2 宅配便 ・ L3 社内便 ・ L4 輸出 ・ L5 当日配送 |
-| **Item Code** | 品番 | **必須** | IPOSに登録された品番 |
-| **Request Shipping Qty** | 出庫依頼数量 | **必須** | 出庫倉庫ロケーションの在庫より多いとエラー |
-| **Shipping Account Code** | 送り先コード | **必須** | • <mark>**店舗コードならB2B**</mark>（店舗への入庫移動）<br/>• 店舗でなければ取引先（BP）コードとみなし **B2C**（在庫を差し引き） |
-| **Region ~ Contact2** | 住所・連絡先 | B2Cは**必須** | |
-| **Remarks** | 備考 | 任意 | Maerskにも一緒に送信 |
-| **DocType** | オーダー種別 | **必須** | `N` = B2B（店舗）、`E` = B2C（取引先・顧客） |
-| **Sloc Code** | 受け取る店舗のロケーション | 任意 | B2Bのみ使用。空欄ならその店舗の最初のロケーション |
-| **Shipping Sloc Code** | 出庫する倉庫のロケーション | 任意 | B2Bのみ使用。空欄なら `1110`（B2Cは常に `1110`） |
+| 列 | ヘッダー | 入力値（例） | 店舗（B2B） | 取引先・顧客（B2C） |
+|:---:|---|---|:---:|:---:|
+| A | Shipping request Date | 出庫依頼日 `20261208`（文字列の書式） | **必須** | **必須** |
+| B | Client Name | 受取人・取引先の名前 | 任意 | **必須** |
+| C | Order Reason | 出庫理由コード（B2B・B2Cで理由が異なる） | **必須** | **必須** |
+| D | Delivery Type | `L1` バイク便 ・ `L2` 宅配便 ・ `L3` 社内便 ・ `L4` 輸出 ・ `L5` 当日配送 | **必須** | **必須** |
+| E | Item Code | 品番 | **必須** | **必須** |
+| F | Request Shipping Qty | 数量 | **必須** | **必須** |
+| G | Shipping Account Code | 送り先コード（店舗 `JP1001` ・ 取引先BPコード） | **必須** | **必須** |
+| H~M | Region ~ Contact2 | 住所・連絡先（日本語で入力可） | 空欄 | **必須** |
+| N | Remarks | 備考（Maerskにも送信） | 任意 | 任意 |
+| O | DocType | オーダー種別 | `N` | `E` |
+| P | Sloc Code | 受け取る店舗のロケーション（空欄なら最初のロケーション） | 任意 | 空欄 |
+| Q | Shipping Sloc Code | 出庫する倉庫のロケーション（空欄なら `1110`） | PS在庫のみ `1140` | 空欄 |
 
-### 作成例
+### 必ず守ること
 
-Download Formatのテンプレートは1行目がヘッダー、2行目が説明で、<mark>**3行目からデータ**</mark>を入力します。<br/>以下は、店舗1か所に品目2点（B2Bオーダー1件）、顧客1名に品目1点（B2Cオーダー1件）を送る例です。
-
-| 列 | ヘッダー（1行目） | 3行目・店舗 | 4行目・店舗 | 5行目・顧客 |
-|:---:|---|---|---|---|
-| A | Shipping request Date | `20261202` | `20261202` | `20261202` |
-| B | Client Name | | | `山田 太郎` |
-| C | Order Reason | 〈B2B理由コード〉 | 〈B2B理由コード〉 | 〈B2C理由コード〉 |
-| D | Delivery Type | `L2` | `L2` | `L2` |
-| E | Item Code | 〈品番A〉 | 〈品番B〉 | 〈品番A〉 |
-| F | Request Shipping Qty | `5` | `3` | `1` |
-| G | Shipping Account Code | `JP1001` | `JP1001` | `c1009` |
-| H | Region | | | `東京都` |
-| I | Address | | | `渋谷区神宮前1-2-3` |
-| J | Detailed Address | | | `4F` |
-| K | Zip Code | | | `150-0001` |
-| L | Contact1 | | | `03-0000-0000` |
-| M | Contact2 | | | |
-| N | Remarks | | | |
-| O | DocType | `N` | `N` | `E` |
-| P | Sloc Code | | | |
-| Q | Shipping Sloc Code | | | |
-
-- 〈 〉は実際の理由コード・品番に置き換える箇所です。空欄はそのまま空けておきます。
-- 3・4行目は送り先・日付・出庫ロケーションが同じため**オーダー1件**、5行目は**別のオーダー**になり、結果は `3 row(s) uploaded.` です。
-- P・Qを空欄にすると、受け取るロケーションは店舗の最初のロケーション、出庫ロケーションは `1110` になります。
-
-### オーダー番号がまとまる基準
-
-上から順に読み、<mark>**直前の行と下記の値がすべて同じなら同じオーダー**</mark>にまとめ、1つでも違えば新しいオーダー番号を作ります。<br/>同じ送り先でも間に別の行が入るとオーダーが分かれるため、アップロード前に**送り先 → 日付の順に並べ替え**ます。
-
-| 種別 | 同じオーダーにまとまる条件（連続する行） |
-|---|---|
-| **B2B**（店舗コード） | Shipping Account Code + Shipping request Date + Shipping Sloc Code |
-| **B2C**（BPコード） | Client Name + Address + Shipping request Date |
+- **途中に空白行を入れません。** 空白行の下にデータが残っていると、アップロード全体が拒否されます。
+- **同じオーダーで送る行は連続して並べます。** 直前の行と送り先・日付・Q列がすべて同じなら1つのオーダー、1つでも違えば新しいオーダーになります。（B2Cは名前・住所・日付）
+- **PS在庫を送るときだけQ列に `1140` を入れます。** 同じ店舗・日付でも `1110` の行と `1140` の行は別のオーダーになるため、分けてまとめておきます。
+- **`504` が出ても再アップロードしません。** サーバーは最後まで登録するため、数分後にRegistration Date = 今日で照会します。
+- **登録したオーダーはIPOSで取消・削除できません。** 間違えた場合は再アップロードせず、👉 **3. 間違えて登録したとき**を確認します。
 
 ### アップロード結果のメッセージ
 
-アップロード後に画面に表示されるメッセージごとの対応です。
-
-| 画面のメッセージ | 意味 | 対応 |
-|---|---|---|
-| `N row(s) uploaded.` | すべて登録され、Maerskへの送信も完了 | ファイルの行数とNが同じか確認 |
-| `504` / 応答なし | 画面の待ち時間が切れただけで、サーバーは最後まで登録する | 再アップロードせず、数分後にRegistration Date = 今日で照会 |
-| `Row N : … Nothing has been uploaded.` | 事前チェックで止まり、何も登録されていない | N行目を直して再アップロード |
-| `File Type Mismatch at column N` | ヘッダー名がテンプレートと違う | Download Formatのテンプレートを使う |
-| その他のエラー | 下記の**途中エラー** | ITに問い合わせ |
-
-**途中エラー**は、`Nothing has been uploaded` なしで表示される次のメッセージです。
-
-| 画面のメッセージ | 原因 |
+| 画面のメッセージ | 対応 |
 |---|---|
-| `The shipping store is out of stock.` | 出庫倉庫ロケーションの在庫不足 |
-| `Not found product.` | 存在しない品番 |
-| `Not found warehouse. …` | Shipping Sloc Codeがそのブランドの倉庫にない |
-| `Not Found! (コード)` | Shipping Account Codeが店舗でもBPでもない |
-| `please check Delivery Type` | Delivery TypeがL1〜L5ではない |
-
-<div className="blockquote-warning">
-
-> 途中エラーが出るとIPOSには何も残りませんが、<mark>**エラー行より前にあったオーダーはすでにMaerskへ送信されている可能性があります。**</mark><br/>修正したファイルをそのまま再アップロードすると同じ出庫が二重に入る可能性があるため、再アップロードの前にメッセージとファイルをITに共有します。
-
-</div>
+| `N row(s) uploaded.` | 完了。ファイルの行数とNが同じか確認 |
+| `Row N : … Nothing has been uploaded.` | 何も登録されていない。N行目を直して再アップロード |
+| `File Type Mismatch at column N` | Download Formatのテンプレートで作り直す |
+| `504` / 応答なし | 再アップロードせず、数分後に照会 |
+| その他のメッセージ<br/>（`out of stock` ・ `Not found …` など） | 前のオーダーはすでにMaerskへ送信されている可能性あり<br/><mark>**再アップロードせず**</mark>、メッセージ・ファイルをITに共有 |
 
 ## 2. Transfer（在庫移動）
 
@@ -254,3 +204,4 @@ IPOSの画面には、オーダー・移動を削除する機能はありませ�
 | 修正日 | 内容 | 修正者 |
 |---|---|---|
 | 2026-12-01 | JP初版作成（IPOSのコード基準、テキスト） | Wooju(Landa) |
+| 2026-12-08 | オーダーのアップロードを簡素化（`1140` PS出庫の本番反映、GM・TB共通テンプレート） | Wooju(Landa) |
