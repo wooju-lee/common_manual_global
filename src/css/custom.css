@@ -344,6 +344,7 @@ svg[class*='iconLanguage'] {
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
   letter-spacing: 0.02em;
+  margin: 0 0.3rem;
 }
 
 /* QnA section */
@@ -784,22 +785,18 @@ html:is([data-country='au'], [data-country='us'], [data-country='ca'], [data-cou
   display: none;
 }
 
-/* LMS / POS are TBD for US only; AU / CA keep them live */
-html:not([data-country='us']) :is(.navbar-lms, .navbar-pos)::after {
+/* POS is TBD for US only; AU / CA keep it live */
+html:not([data-country='us']) .navbar-pos::after {
   display: none;
 }
 
-/* US: move POS → LMS right before System Setting (flex order; other items keep source order) */
+/* US: move POS right before System Setting (flex order; other items keep source order) */
 html[data-country='us'] .navbar-pos {
   order: 1;
 }
 
-html[data-country='us'] .navbar-lms {
-  order: 2;
-}
-
 html[data-country='us'] .navbar-system-setting {
-  order: 3;
+  order: 2;
 }
 
 /* Stretch every table to the full body width (Infima renders tables as display: block,

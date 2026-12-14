@@ -160,13 +160,6 @@ const config = {
           },
           {
             type: 'docSidebar',
-            sidebarId: 'lmsSidebar',
-            position: 'left',
-            label: 'LMS',
-            className: 'navbar-tbd navbar-lms navbar-hide-kr navbar-hide-jp',
-          },
-          {
-            type: 'docSidebar',
             sidebarId: 'salesSidebar',
             position: 'left',
             label: 'Sales',
@@ -178,6 +171,13 @@ const config = {
             position: 'left',
             label: 'Order',
             className: 'navbar-hide-kr navbar-hide-jp',
+          },
+          {
+            type: 'docSidebar',
+            sidebarId: 'lmsSidebar',
+            position: 'left',
+            label: 'LMS',
+            className: 'navbar-lms navbar-hide-kr navbar-hide-jp',
           },
           {
             type: 'docSidebar',
