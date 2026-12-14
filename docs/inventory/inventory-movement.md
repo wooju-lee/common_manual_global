@@ -4,8 +4,11 @@ sidebar_position: 4
 slug: /inventory/movement/transfer
 author: Wooju(Landa)
 created: "2026-04-14"
+updated: "2026-12-11"
 countries: [us]
 ---
+
+import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 # 📍 Inventory Movement (로케이션 이동)
 
@@ -37,11 +40,39 @@ countries: [us]
 | **2** | 매장 선택 (본인 담당 매장만 선택 가능) |
 | **3** | **출발 창고**와 **도착 창고** 선택 (반드시 서로 다른 창고) |
 | **4** | 이동할 상품 코드와 수량(1개 이상) 입력 |
-| **5** | 비고 입력 (선택 사항, 최대 500자) |
+| **5** | 제품별 비고(**Remarks**) 선택 (선택 사항) |
 | **6** | **등록** 버튼 클릭 → 즉시 재고 반영 |
 
+<AnnotatedImage
+  src={require('./img/inventory-movement-us-01.png').default}
+  alt="Inventory Movement 목록 — Movement Registration 버튼"
+  boxes={[
+    {x: 83.3, y: 35.3, w: 8.0, h: 2.7},
+  ]}
+/>
+
+<AnnotatedImage
+  src={require('./img/inventory-movement-us-02.png').default}
+  alt="Movement Registration — Location Inventory Movement 탭에서 Store, 출발/도착 로케이션 선택 후 Next"
+  boxes={[
+    {x: 43.2, y: 48.3, w: 13.1, h: 4.7},
+    {x: 22.2, y: 54.0, w: 26.6, h: 4.9},
+    {x: 75.1, y: 71.8, w: 3.7, h: 3.0},
+  ]}
+/>
+
+<AnnotatedImage
+  src={require('./img/inventory-movement-us-03.png').default}
+  alt="Movement Registration — 제품별 Movement Qty 입력, Remarks 선택 후 Register"
+  boxes={[
+    {x: 58.0, y: 52.6, w: 19.7, h: 15.5},
+    {x: 74.1, y: 73.1, w: 4.7, h: 3.0},
+  ]}
+/>
+
 :::info 참고
-재고 이동은 등록 즉시 반영됩니다. 별도의 확정(승인) 절차가 없으므로 수량 확인 후 등록해 주세요.
+재고 이동은 등록 즉시 반영됩니다.<br/>
+별도의 확정(승인) 절차가 없으므로 수량 확인 후 등록해 주세요.
 :::
 
 ---
@@ -51,7 +82,7 @@ countries: [us]
 US·CA 매장의 경우, 이동 등록 후 Netsuite에 Inventory Transfer가 **자동으로 생성**됩니다.
 
 - 이 과정은 백그라운드로 처리되며, BO 화면에서는 즉시 반영됩니다.
-- Netsuite 연동 실패 시 BO 재고는 자동 복구되며, 운영팀에 Slack 알림이 발송됩니다.
+- Netsuite 연동 요청이 실패해도 BO 재고 이동은 취소되지 않고 그대로 유지됩니다.
 
 ---
 
@@ -62,7 +93,7 @@ US·CA 매장의 경우, 이동 등록 후 Netsuite에 Inventory Transfer가 **�
 | 같은 창고 불가 | 출발 창고와 도착 창고가 **동일하면 에러** |
 | 재고 실사 중 차단 | 출발 또는 도착 창고 중 **하나라도 실사 중이면 이동 불가** |
 | 상품 코드 중복 불가 | 동일 건 내 같은 상품 코드를 중복 입력할 수 없음 |
-| 수량 제한 | 출발 창고의 보유 수량을 초과하여 이동할 수 없음 |
+| 수량 제한 | 출발 창고의 가용 재고(**Available Qty**)를 초과하여 이동할 수 없음 |
 | 담당 매장만 가능 | 본인에게 권한이 부여된 매장만 이동 가능 |
 
 ---
@@ -80,8 +111,9 @@ US·CA 매장의 경우, 이동 등록 후 Netsuite에 Inventory Transfer가 **�
 
 ### Q. 이동 후 Netsuite에 바로 반영되나요?
 
-> US·CA 매장의 경우, 이동 등록 후 Netsuite에 자동으로 반영됩니다. 다만 비동기 처리이므로 수 초 정도 지연이 있을 수 있습니다.
-> Netsuite 연동에 실패하면 BO 재고가 자동 복구되며, Slack 알림이 발송됩니다.
+> US·CA 매장의 경우, 이동 등록 후 Netsuite에 자동으로 반영됩니다.<br/>
+> 다만 비동기 처리이므로 수 초 정도 지연이 있을 수 있습니다.
+> Netsuite 연동에 실패해도 BO 재고 이동은 취소되지 않고 그대로 유지됩니다.
 
 ---
 
@@ -98,3 +130,4 @@ US·CA 매장의 경우, 이동 등록 후 Netsuite에 Inventory Transfer가 **�
 | 수정일자 | 내용 | 수정자 |
 |---|---|---|
 | 2026-04-14 | 최초 작성 | Wooju(Landa) |
+| 2026-12-11 | 화면 이미지 추가 (코드 기준 제약·연동 정정) | Wooju(Landa) |

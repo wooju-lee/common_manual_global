@@ -1,6 +1,6 @@
 ---
-sidebar_label: C2C Manual Inbound (C2C 법인 입고 (수기 등록))
-sidebar_position: 1
+sidebar_label: Inbound Registration (수기 입고 등록)
+sidebar_position: 2
 author: Wooju(Landa)
 created: "2026-11-03"
 countries: [us]
@@ -8,7 +8,7 @@ countries: [us]
 
 import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
-# 📍 C2C Manual Inbound (C2C 법인 입고 (수기 등록))
+# 📍 Inbound Registration (수기 입고 등록)
 
 > 한국 본사 SAP의 입고 예정 정보(ASN) 없이, IIC BO에서 직접 **C2C 법인 입고 예정 건을 등록**하는 방법을 안내합니다.<br/>
 > 등록 방식은 엑셀로 여러 건을 한 번에 올리는 <strong>일괄 등록(Bulk)</strong>과, 화면에서 제품을 골라 등록하는 **개별 등록(상품 단건)** 두 가지입니다.
@@ -18,7 +18,7 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 <div className="blockquote-mint">
 
 > <mark>**수기 등록은 입고 예정 건만 만들며, 재고는 입고 확정 시점에 반영됩니다.**</mark><br/>
-> 수기 등록한 입고는 NetSuite ERP(Purchase Order · Item Receipt)와 WMS(LXP)로 전송되지 않고, IIC BO 재고에만 반영됩니다.
+> 수기 입고는 ERP · WMS와 연동되지 않고, BO 입고 목록으로만 생성됩니다.
 
 </div>
 
@@ -31,7 +31,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 ## 👉 등록 방식 선택
 
-**Inbound List** 상단의 **Inbound Registration**(입고 등록)을 클릭하면 등록 창이 열립니다. 상단 탭에서 등록 방식을 선택합니다.
+**Inbound List** 상단의 **Inbound Registration**(입고 등록)을 클릭하면 등록 창이 열립니다.<br/>
+상단 탭에서 등록 방식을 선택합니다.
 
 <AnnotatedImage
   src={require('./img/c2c-manual-inbound-01.png').default}
@@ -52,7 +53,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 <div className="blockquote-warning">
 
-> <mark className="mark-red">**등록한 입고는 삭제 · 취소할 수 없습니다.** 등록 전 B/L No. · I/V No. · 수량 · 입고 로케이션을 꼭 확인해 주세요.</mark>
+> <mark className="mark-red">**등록한 입고는 삭제 · 취소할 수 없습니다.**</mark><br/>
+> 등록 전 B/L No. · I/V No. · 수량 · 입고 로케이션을 꼭 확인해 주세요.
 
 </div>
 
@@ -111,7 +113,7 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 > **[ 업로드 시 유의할 점 ]**
 >
 > 1. <mark>**양식 2행의 안내 문구(입고 예정 수량 / 입고 예정 일자)는 지우고 업로드해 주세요.**</mark><br/>남겨두면 데이터로 인식되어 오류가 납니다.
-> 2. 엑셀 파일(.xls · .xlsx)만 업로드할 수 있습니다. **CSV 파일은 업로드되지 않습니다.**<br/>파일은 1개, 최대 5MB까지 가능합니다.
+> 2. 엑셀 파일(.xls · .xlsx)만 업로드할 수 있습니다.<br/>**CSV 파일은 업로드되지 않습니다.**<br/>파일은 1개, 최대 5MB까지 가능합니다.
 > 3. B/L No. · I/V No.는 셀 서식을 **텍스트**로 지정해 주세요.<br/>숫자 서식이면 값이 바뀌어 등록될 수 있습니다.
 > 4. 수량에 소수를 입력하면 소수점 아래는 버려집니다. (예: 1.7 → 1)
 
@@ -119,7 +121,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 ### 업로드 오류 확인
 
-<mark>**한 행이라도 오류가 있으면 파일 전체가 등록되지 않습니다.**</mark> 오류가 있는 행만 표로 표시되며, 문제가 있는 칸에 빨간 오류 문구가 나타납니다.<br/>
+<mark>**한 행이라도 오류가 있으면 파일 전체가 등록되지 않습니다.**</mark><br/>
+오류가 있는 행만 표로 표시되며, 문제가 있는 칸에 빨간 오류 문구가 나타납니다.<br/>
 오류를 수정한 뒤 파일 전체를 다시 업로드해 주세요.
 
 | 오류 문구 | 원인 | 조치 |
@@ -133,7 +136,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 ## 2. 개별 등록 (Single Registration · 상품 단건)
 
-화면에서 입고 스토어와 제품을 직접 선택해 입고 1건을 등록합니다. **3단계**로 진행됩니다.
+화면에서 입고 스토어와 제품을 직접 선택해 입고 1건을 등록합니다.<br/>
+**3단계**로 진행됩니다.
 
 > **Select Inbound Store**(입고 스토어 선택) → **Select Inbound Product**(입고 제품 선택) → **Enter Inbound Information**(입고 정보 입력)
 
@@ -148,7 +152,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
   ]}
 />
 
-- **Brand → BP → Store → Location** 순서로 선택합니다. 상위 항목을 바꾸면 하위 항목은 초기화됩니다.
+- **Brand → BP → Store → Location** 순서로 선택합니다.<br/>
+  상위 항목을 바꾸면 하위 항목은 초기화됩니다.
 - 선택한 BP · Store · Location이 아래 요약 영역에 표시됩니다.
 - BP · Store · Location을 모두 선택하면 **Next**(다음)가 활성화됩니다.
 
@@ -165,8 +170,10 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 />
 
 - Step 1에서 선택한 Brand의 제품이 자동으로 조회됩니다.
-- **Product Category 1 · 2**, **Product Info (Code / Name), Barcode**로 검색할 수 있습니다. 텍스트 검색은 **2자 이상** 입력해야 하며, 제품 코드 · 제품명 · 바코드의 일부만 입력해도 조회됩니다.
-- 입고할 제품을 체크박스로 선택합니다. 여러 페이지에 걸쳐 여러 개를 선택할 수 있으며, 상단 전체 선택은 **현재 페이지의 제품만** 선택합니다.
+- **Product Category 1 · 2**, **Product Info (Code / Name), Barcode**로 검색할 수 있습니다.<br/>
+  텍스트 검색은 **2자 이상** 입력해야 하며, 제품 코드 · 제품명 · 바코드의 일부만 입력해도 조회됩니다.
+- 입고할 제품을 체크박스로 선택합니다.<br/>
+  여러 페이지에 걸쳐 여러 개를 선택할 수 있으며, 상단 전체 선택은 **현재 페이지의 제품만** 선택합니다.
 - 제품을 1개 이상 선택하면 **Next**(다음)가 활성화됩니다.
 
 ### Step 3. 입고 정보 입력
@@ -204,11 +211,13 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 > **Q. 파일을 올렸는데 아무것도 등록되지 않았어요.**
 >
-> A. 일괄 등록은 한 행이라도 오류가 있으면 전체가 등록되지 않습니다. 오류 표에 표시된 행을 수정한 뒤 파일 전체를 다시 업로드해 주세요.
+> A. 일괄 등록은 한 행이라도 오류가 있으면 전체가 등록되지 않습니다.<br/>
+> 오류 표에 표시된 행을 수정한 뒤 파일 전체를 다시 업로드해 주세요.
 
 > **Q. 코드는 맞는데 "마스터 정보를 다시 확인해 주세요." 오류가 나요.**
 >
-> A. 입고 예정일 기준으로 해당 법인에 제품의 공급가가 등록되어 있지 않은 경우입니다. 운영팀에 공급가 등록을 요청해 주세요.
+> A. 입고 예정일 기준으로 해당 법인에 제품의 공급가가 등록되어 있지 않은 경우입니다.<br/>
+> 운영팀에 공급가 등록을 요청해 주세요.
 
 > **Q. 수기 등록한 입고가 NetSuite에도 반영되나요?**
 >

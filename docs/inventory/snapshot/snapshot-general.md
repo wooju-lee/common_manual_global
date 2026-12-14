@@ -7,6 +7,8 @@ updated: "2026-11-03"
 countries: [us]
 ---
 
+import AnnotatedImage from '@site/src/components/AnnotatedImage';
+
 # 📍 Inventory Snapshot · Store (재고 스냅샷 · 일반)
 
 > 매장별 일자 기준 재고 스냅샷을 조회하는 기능입니다.
@@ -31,6 +33,16 @@ countries: [us]
 
 ## 1. 리스트 검색
 
+<AnnotatedImage
+  src={require('./img/snapshot-general-us-01.png').default}
+  alt="Inventory Snapshot — Store, Save Date(필수) 검색 조건 및 Excel Export"
+  boxes={[
+    {x: 11.2, y: 17.8, w: 18.0, h: 2.7},
+    {x: 11.2, y: 24.3, w: 8.5, h: 2.8},
+    {x: 91.7, y: 39.7, w: 5.9, h: 2.7},
+  ]}
+/>
+
 | 검색 조건 | 설명 | 비고 |
 |---|---|---|
 | **Brand / BP** | 브랜드, BP 선택 | |
@@ -48,7 +60,8 @@ countries: [us]
 
 > **Q. 스냅샷이 없는 날짜를 조회하면 어떻게 되나요?**
 >
-> A. 해당 날짜에 스냅샷이 저장되지 않았다면 조회 결과가 비어 있습니다. 스냅샷은 매일 자동 저장되지만, 시스템 점검 등의 사유로 누락될 수 있습니다.
+> A. 해당 날짜에 스냅샷이 저장되지 않았다면 조회 결과가 비어 있습니다.<br/>
+> 스냅샷은 매일 자동 저장되지만, 시스템 점검 등의 사유로 누락될 수 있습니다.
 
 > **Q. 실시간 재고와 수량이 다른 이유는 무엇인가요?**
 >

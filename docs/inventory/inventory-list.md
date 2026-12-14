@@ -3,8 +3,11 @@ sidebar_label: Inventory List (실시간 재고 조회)
 sidebar_position: 7
 author: Wooju(Landa)
 created: "2026-04-21"
+updated: "2026-12-11"
 countries: [us]
 ---
+
+import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 # 📍 Inventory List (실시간 재고 조회)
 
@@ -24,6 +27,14 @@ countries: [us]
 
 조건 선택 또는 텍스트 직접 입력을 통해 재고를 조회할 수 있습니다.
 
+<AnnotatedImage
+  src={require('./img/inventory-list-us-01.png').default}
+  alt="Inventory List — 검색 조건 영역"
+  boxes={[
+    {x: 1.3, y: 10.9, w: 30.5, h: 24.6},
+  ]}
+/>
+
 | 조건 | 설명 |
 |---|---|
 | **브랜드** | 담당 브랜드 기준 기본값 설정 |
@@ -37,14 +48,24 @@ countries: [us]
 
 조회된 리스트에서 아래 항목을 확인할 수 있습니다.
 
+<AnnotatedImage
+  src={require('./img/inventory-list-us-01.png').default}
+  alt="Inventory List — 재고 수량 컬럼(On-hand / Outbound Pending / Adjustment Pending / Available / Pending Inbound) 및 Excel Export"
+  boxes={[
+    {x: 60.3, y: 47.2, w: 37.4, h: 51.8},
+    {x: 91.7, y: 43.0, w: 5.9, h: 2.7},
+  ]}
+/>
+
 | 항목 | 의미 | 참고 |
 |---|---|---|
 | **총 재고 수량** | 해당 로케이션 내 제품의 전체 수량 | — |
 | **가용 재고** | 실제 판매·이동에 활용할 수 있는 수량 | 총 재고 - 출고 대기 - 조정 대기 |
-| **출고 대기** | 출고 등록은 되었으나 아직 완료되지 않은 수량 | 입고 완료 시 제외 |
+| **출고 대기** | 출고 등록은 되었으나 아직 완료되지 않은 수량 | 출고 완료 시 제외 |
 | **조정 대기** | 승인 대기 중인 재고 조정 수량 | 승인 완료 시 반영 |
 
-- <mark>고객에게 재고 안내 시에는 **가용 재고** 기준으로 확인해 주세요. 출고 대기/조정 대기 수량은 실제 운용이 불가한 수량입니다.</mark>
+- <mark>고객에게 재고 안내 시에는 **가용 재고** 기준으로 확인해 주세요.</mark><br/>
+  출고 대기/조정 대기 수량은 실제 운용이 불가한 수량입니다.
 - 조회된 데이터는 **엑셀 다운로드**하여 활용할 수도 있습니다.
 
 ---
@@ -76,3 +97,4 @@ countries: [us]
 | 수정일자 | 내용 | 수정자 |
 |---|---|---|
 | 2026-04-21 | 최초 작성 | Wooju(Landa) |
+| 2026-12-11 | 화면 이미지 추가 (출고 대기 해제 시점 정정) | Wooju(Landa) |

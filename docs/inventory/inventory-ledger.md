@@ -3,8 +3,11 @@ sidebar_label: Inventory Ledger (재고 원장 조회)
 sidebar_position: 8
 author: Wooju(Landa)
 created: "2026-04-14"
+updated: "2026-12-11"
 countries: [us]
 ---
+
+import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 # 📍 Inventory Ledger (재고 원장 조회)
 
@@ -41,11 +44,19 @@ countries: [us]
 
 ### 검색 조건
 
+<AnnotatedImage
+  src={require('./img/inventory-ledger-us-01.png').default}
+  alt="Inventory Ledger — Inventory Transaction Type, Search Period 검색 조건"
+  boxes={[
+    {x: 1.3, y: 22.4, w: 29.4, h: 6.6},
+  ]}
+/>
+
 | 조건 | 설명 | 필수 여부 |
 |---|---|:---:|
 | **시작일** | 조회 시작 날짜 | **필수** |
 | **종료일** | 조회 종료 날짜 (시작일 이후) | **필수** |
-| 법인 | 법인 코드 선택 (복수 가능) | 선택 |
+| 법인 | 법인 코드 선택 | 선택 |
 | 매장 | 매장 코드 선택 (복수 가능) | 선택 |
 | 창고 | 창고(Location) 선택 (복수 가능) | 선택 |
 | 처리 유형 | 아래 유형 중 선택 (복수 가능) | 선택 |
@@ -75,6 +86,15 @@ countries: [us]
 ---
 
 ## 조회 결과 항목
+
+<AnnotatedImage
+  src={require('./img/inventory-ledger-us-01.png').default}
+  alt="Inventory Ledger 목록 — Inventory Transaction Type, Before / Transaction / After Qty 컬럼"
+  boxes={[
+    {x: 60.4, y: 45.5, w: 9.2, h: 54.0},
+    {x: 69.6, y: 45.5, w: 17.5, h: 54.0},
+  ]}
+/>
 
 | 항목 | 설명 |
 |---|---|
@@ -123,3 +143,4 @@ countries: [us]
 | 수정일자 | 내용 | 수정자 |
 |---|---|---|
 | 2026-04-14 | 최초 작성 | Wooju(Landa) |
+| 2026-12-11 | 화면 이미지 추가 (법인 단일 선택 정정) | Wooju(Landa) |

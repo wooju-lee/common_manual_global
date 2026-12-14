@@ -23,7 +23,8 @@ import AnnotatedImage from '@site/src/components/AnnotatedImage';
 
 <div className="blockquote-gray">
 
-> 이 메뉴에는 **주문과 연결된 출고만** 표시됩니다. 일반 재고 이동 출고(C2C · S2S · L2S · S2L)는 `Outbound List`에서 확인합니다.
+> 이 메뉴에는 **주문과 연결된 출고만** 표시됩니다.<br/>
+> 일반 재고 이동 출고(C2C · S2S · L2S · S2L)는 `Outbound List`에서 확인합니다.
 
 </div>
 
