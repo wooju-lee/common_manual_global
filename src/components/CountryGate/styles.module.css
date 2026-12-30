@@ -66,11 +66,6 @@
   outline: none;
 }
 
-.cardActive {
-  border-color: var(--ifm-color-emphasis-800);
-  border-width: 2px;
-}
-
 .flag {
   font-size: 1.8rem;
   line-height: 1;

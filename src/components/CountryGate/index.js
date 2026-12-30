@@ -16,28 +16,14 @@ const COUNTRIES = [
   {value: 'jp', label: 'JP', name: 'Japan', flag: '\u{1F1EF}\u{1F1F5}'},
 ];
 
-function storedCountry() {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-// Full-screen country picker shown every time the home page opens; the saved country is
-// highlighted. After picking, go to the country's first doc (JP → IPOS, others → Common);
+// Full-screen country picker shown every time the home page opens. After picking, go to the country's first doc (JP → IPOS, others → Common);
 // DocItem's country redirect then opens the country variant of that doc.
 export default function CountryGate() {
   const [show, setShow] = useState(true);
-  const [saved, setSaved] = useState(null);
   const history = useHistory();
   const homeUrl = useBaseUrl('/');
   const logoUrl = useBaseUrl('/img/logo-transparent.png');
   const sidebars = useLatestVersion(undefined).sidebars ?? {};
-
-  useEffect(() => {
-    setSaved(storedCountry());
-  }, []);
 
   useEffect(() => {
     if (!show) return undefined;
@@ -74,7 +60,7 @@ export default function CountryGate() {
         </p>
         <div className={styles.cards}>
           {COUNTRIES.map((c) => (
-            <button key={c.value} type="button" className={c.value === saved ? `${styles.card} ${styles.cardActive}` : styles.card} onClick={() => handleSelect(c.value)}>
+            <button key={c.value} type="button" className={styles.card} onClick={() => handleSelect(c.value)}>
               <span className={styles.flag}>{c.flag}</span>
               <span className={styles.code}>{c.label}</span>
               <span className={styles.name}>{c.name}</span>
