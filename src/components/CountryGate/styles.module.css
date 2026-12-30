@@ -17,9 +17,14 @@
 }
 
 .logo {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 0.8rem;
+  width: 44px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Transparent black mark → white on dark background */
+[data-theme='dark'] .logo {
+  filter: invert(1);
 }
 
 .title {

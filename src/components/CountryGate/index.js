@@ -32,7 +32,7 @@ export default function CountryGate() {
   const [saved, setSaved] = useState(null);
   const history = useHistory();
   const homeUrl = useBaseUrl('/');
-  const logoUrl = useBaseUrl('/img/logo.png');
+  const logoUrl = useBaseUrl('/img/logo-transparent.png');
   const sidebars = useLatestVersion(undefined).sidebars ?? {};
 
   useEffect(() => {
