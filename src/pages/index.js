@@ -2,12 +2,14 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import CountryGate from '@site/src/components/CountryGate';
 import styles from './index.module.css';
 
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout title="Home" description="IIC BO User Manual">
+      <CountryGate />
       <main className={styles.main}>
         <div className={styles.container}>
           {/* Header */}

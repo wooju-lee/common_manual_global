@@ -18,6 +18,13 @@ function storedCountry() {
 // Mirror the selected country into the address bar without a navigation
 function syncUrl() {
   const url = new URL(window.location.href);
+  // No country picked yet (first visit, home country gate open): keep the URL clean so a
+  // refresh doesn't save the default country and skip the gate
+  try {
+    if (!localStorage.getItem(STORAGE_KEY)) return;
+  } catch {
+    // ignore
+  }
   const country = storedCountry();
   if (url.searchParams.get('country') === country) return;
   url.searchParams.set('country', country);

@@ -421,5 +421,11 @@
   },
   "home.features.master.sub": {
     "message": "(Store / Product / Price)"
+  },
+  "home.countryGate.title": {
+    "message": "Select your country to start"
+  },
+  "home.countryGate.note": {
+    "message": "You can change the country anytime from the Country menu at the top."
   }
 }

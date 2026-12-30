@@ -421,5 +421,11 @@
   "theme.tags.tagsPageTitle": {
     "message": "タグ",
     "description": "The title of the tag list page"
+  },
+  "home.countryGate.title": {
+    "message": "ご利用の国を選択してください"
+  },
+  "home.countryGate.note": {
+    "message": "国は上部の Country メニューからいつでも変更できます。"
   }
 }
