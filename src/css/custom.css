@@ -812,3 +812,8 @@ html[data-country='us'] .navbar-system-setting {
     white-space: nowrap;
   }
 }
+
+/* Navbar logo: theme fixes the height, keep the square aspect ratio */
+.navbar__logo img {
+  width: auto;
+}

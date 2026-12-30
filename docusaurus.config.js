@@ -125,9 +125,10 @@ const config = {
         title: 'IIC BO : User Manual',
         logo: {
           alt: 'IIC BO Logo',
-          src: 'img/logo.png',
-          width: 32,
-          height: 32,
+          src: 'img/logo-transparent.png',
+          srcDark: 'img/logo-transparent-dark.png',
+          width: 28,
+          height: 28,
         },
         items: [
           {
